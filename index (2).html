@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lodowisko – start sezonu 2026 vs 2025</title>
+<meta name="description" content="Analiza ilościowa sprzedaży lodowiska: 17 dni od otwarcia sezonu 2026 w porównaniu z 2025.">
+<style>
+:root {
+  --bg: #f6f8fb; --panel: #ffffff; --fg: #0f1e2e; --muted: #5b6b7c; --line: #dfe5ec;
+  --c25: #b4bfcb; --c26: #1f6fb2; --good: #1a7f4b; --bad: #c0392b; --wk: #eaf0f6;
+  --accent: #e8f2fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0d1520; --panel: #142030; --fg: #e8eef5; --muted: #9aabbd; --line: #26364a;
+    --c25: #5a6878; --c26: #5fa8e8; --good: #4cc38a; --bad: #ff7a6b; --wk: #1a2a3d; --accent: #17304a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+header h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 8px; letter-spacing: -0.01em; }
+.period { color: var(--muted); font-size: .95rem; margin: 0; }
+.lead { font-size: 1.15rem; margin: 20px 0 0; max-width: 46em; }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+b.num, strong.num { font-weight: 650; }
+.good { color: var(--good); } .bad { color: var(--bad); }
+section { margin-top: 48px; }
+h2 { font-size: 1.4rem; margin: 0 0 6px; letter-spacing: -0.005em; }
+.sub { color: var(--muted); margin: 0 0 18px; max-width: 46em; }
+.key { background: var(--accent); border-radius: 14px; padding: 20px 24px; }
+.key h2 { margin-bottom: 12px; }
+.key ol { margin: 0; padding-left: 1.3em; }
+.key li { margin: 8px 0; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; }
+.card h3 { font-size: .9rem; font-weight: 600; color: var(--muted); margin: 0; }
+.card .big { font-size: 2.1rem; font-weight: 650; line-height: 1.15; margin: 8px 0 2px; font-variant-numeric: tabular-nums; }
+.card .cmp { font-size: .9rem; color: var(--muted); }
+.card .cmp .chg { font-weight: 650; }
+.card p.explain { font-size: .92rem; margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+.legend { display: flex; gap: 18px; font-size: .88rem; color: var(--muted); margin: 0 0 10px; flex-wrap: wrap; align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.chart { position: relative; width: 100%; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart text { font-size: 12px; fill: var(--muted); font-family: inherit; }
+.chart .lbl { fill: var(--fg); }
+.tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.15); border-radius: 10px; padding: 8px 12px; font-size: .85rem; line-height: 1.45; white-space: nowrap; font-variant-numeric: tabular-nums; display: none; z-index: 3; }
+.tip .h { color: var(--muted); }
+.tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.tabs button { font: inherit; font-size: .88rem; border: 0; background: var(--panel); color: var(--fg); padding: 6px 12px; cursor: pointer; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button[aria-pressed="true"] { background: var(--c26); color: #fff; }
+.prose { max-width: 46em; }
+.prose p { margin: 12px 0; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.two h3 { font-size: 1rem; margin: 0 0 8px; }
+.mix { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.mix th, .mix td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.mix th:first-child, .mix td:first-child { text-align: left; white-space: normal; min-width: 170px; }
+.mix th { font-size: .82rem; color: var(--muted); font-weight: 600; }
+.mix tr.cat td { background: var(--wk); font-weight: 600; font-size: .85rem; color: var(--muted); text-align: left; }
+.tw { overflow-x: auto; }
+details { margin-top: 12px; }
+details summary { cursor: pointer; font-weight: 600; }
+.note { font-size: .9rem; color: var(--muted); }
+ul.plain { padding-left: 1.2em; }
+ul.plain li { margin: 6px 0; }
+footer { margin-top: 56px; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Lodowisko: start sezonu 2026 w porównaniu z 2025</h1>
+  <p class="period">17 dni od otwarcia · 20.11–06.12.2026 wobec 21.11–07.12.2025 · oba okresy zaczynają się w piątek, więc porównujemy dzień tygodnia z tym samym dniem tygodnia</p>
+  <p class="lead">Na lodowisko przyszło <b class="num" data-k="wej26"></b> osób, o <b class="num" data-k="wej_diff_abs"></b> mniej niż rok temu (<b class="num bad" data-k="wej_pct"></b>). Cały spadek przypada na soboty i niedziele. W dni powszednie frekwencja utrzymała się na poziomie sprzed roku.</p>
+</header>
+
+<section class="key">
+  <h2>Najważniejsze w pięciu punktach</h2>
+  <ol>
+    <li><strong>Mniej odwiedzających, ale tylko w weekendy.</strong> W soboty i niedziele przyszło <span class="num" data-k="wk26"></span> osób wobec <span class="num" data-k="wk25"></span> (<span class="num bad" data-k="wk_pct"></span>). Każdego weekendowego dnia przychodziło średnio <span class="num" data-k="wkavg26"></span> osób zamiast <span class="num" data-k="wkavg25"></span>. W dni powszednie: <span class="num" data-k="wd26"></span> wobec <span class="num" data-k="wd25"></span> (<span class="num good" data-k="wd_pct"></span>).</li>
+    <li><strong>Najbardziej ubyło dorosłych.</strong> Biletów normalnych sprzedano o <span class="num" data-k="norm_diff_abs"></span> mniej (<span class="num bad" data-k="norm_pct"></span>), ulgowych o <span class="num" data-k="ulg_diff_abs"></span> mniej (<span class="num bad" data-k="ulg_pct"></span>). Dzieci i młodzież stanowią teraz <span class="num" data-k="ulg_share26"></span> gości (rok temu <span class="num" data-k="ulg_share25"></span>).</li>
+    <li><strong>Piątki rosną.</strong> Oba piątki po otwarciu były lepsze niż przed rokiem, drugi wyraźnie: <span class="num" data-k="pt15_26"></span> osób wobec <span class="num" data-k="pt15_25"></span>.</li>
+    <li><strong>Mniej gości, ale częściej pożyczają łyżwy.</strong> Wypożyczenia łyżew na 100 osób: <span class="num" data-k="att26"></span> (rok temu <span class="num" data-k="att25"></span>). Pingwinów do nauki jazdy wypożyczono <span class="num" data-k="ping26"></span> razy wobec <span class="num" data-k="ping25"></span> (<span class="num good" data-k="ping_pct"></span>).</li>
+    <li><strong>Przychód spadł tak jak frekwencja.</strong> Ceny się nie zmieniły, więc przychód spadł do <span class="num" data-k="war26"></span> (<span class="num bad" data-k="war_pct"></span>, <span class="num" data-k="war_diff_abs"></span> mniej).</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Liczby i co one znaczą</h2>
+  <p class="sub">Każda karta pokazuje wynik z 2026, zmianę względem 2025 i krótkie wyjaśnienie, jak go czytać.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>Osoby odwiedzające</h3>
+      <div class="big" data-k="wej26"></div>
+      <div class="cmp"><span class="chg bad" data-k="wej_pct"></span> · rok temu <span data-k="wej25"></span></div>
+      <p class="explain">Liczba sprzedanych biletów wstępu, czyli osób, które weszły na taflę. Bilet rodzinny jest w systemie sprzedawany jako 4 sztuki, po jednej na osobę, więc każda sztuka to jedna osoba. Średnio dziennie: <b class="num" data-k="avg26"></b> osób (rok temu <span class="num" data-k="avg25"></span>).</p>
+    </div>
+    <div class="card">
+      <h3>Osoby w weekendy (6 dni)</h3>
+      <div class="big" data-k="wk26"></div>
+      <div class="cmp"><span class="chg bad" data-k="wk_pct"></span> · rok temu <span data-k="wk25"></span></div>
+      <p class="explain">Weekendy dają <b class="num" data-k="wk_share26"></b> wszystkich odwiedzin, więc decydują o wyniku sezonu. Średnio <b class="num" data-k="wkavg26"></b> osób na weekendowy dzień, rok temu <span class="num" data-k="wkavg25"></span>.</p>
+    </div>
+    <div class="card">
+      <h3>Osoby w dni powszednie (11 dni)</h3>
+      <div class="big" data-k="wd26"></div>
+      <div class="cmp"><span class="chg good" data-k="wd_pct"></span> · rok temu <span data-k="wd25"></span></div>
+      <p class="explain">Wynik utrzymany, ale częściowo dzięki nowemu biletowi „ostatnia godzina” (<b class="num" data-k="og26"></b> szt.), którego rok temu nie było. Bez niego dni powszednie byłyby na <span class="num bad" data-k="wd_bez_og_pct"></span>.</p>
+    </div>
+    <div class="card">
+      <h3>Wypożyczenia łyżew</h3>
+      <div class="big" data-k="lyz26"></div>
+      <div class="cmp"><span class="chg bad" data-k="lyz_pct"></span> · rok temu <span data-k="lyz25"></span></div>
+      <p class="explain">Wypożyczeń jest mniej, bo przyszło mniej osób, ale odsetek gości pożyczających łyżwy wzrósł z <span class="num" data-k="att25"></span> do <b class="num" data-k="att26"></b> na 100 osób. Coraz więcej odwiedzających nie ma własnego sprzętu.</p>
+    </div>
+    <div class="card">
+      <h3>Karnety 600 minut</h3>
+      <div class="big" data-k="kar26"></div>
+      <div class="cmp"><span class="chg good" data-k="kar_pct"></span> · rok temu <span data-k="kar25"></span></div>
+      <p class="explain">Karnet to 10 godzin jazdy dla stałych bywalców. Sprzedaż minimalnie wzrosła. Raport pokazuje tylko zakup karnetu, a nie to, ile razy go użyto, więc tych wizyt nie ma w liczbie odwiedzających.</p>
+    </div>
+    <div class="card">
+      <h3>Przychód ze sprzedaży</h3>
+      <div class="big" data-k="war26"></div>
+      <div class="cmp"><span class="chg bad" data-k="war_pct"></span> · rok temu <span data-k="war25"></span></div>
+      <p class="explain">Cennik się nie zmienił (podrożał tylko bilet instruktora, z 40 do 50 zł), więc spadek przychodu prawie w całości wynika z mniejszej liczby gości.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Dzień po dniu</h2>
+  <p class="sub">Każda para słupków to ten sam dzień tygodnia w obu sezonach (Pt 1 = dzień otwarcia). Jasne tło oznacza weekend. Najedź kursorem lub dotknij słupka, aby zobaczyć daty i liczby.</p>
+  <div class="panel">
+    <div class="legend">
+      <div class="tabs" role="group" aria-label="Miara">
+        <button type="button" data-m="wejscia" aria-pressed="true">Osoby</button>
+        <button type="button" data-m="lyzwy" aria-pressed="false">Wypożyczenia łyżew</button>
+        <button type="button" data-m="pozycje" aria-pressed="false">Wszystkie pozycje</button>
+      </div>
+      <span><i style="background:var(--c25)"></i>2025</span><span><i style="background:var(--c26)"></i>2026</span>
+    </div>
+    <div class="chart" id="ch-daily"></div>
+  </div>
+  <div class="prose">
+    <p><strong>Weekendy:</strong> każda z sześciu sobót i niedziel była słabsza niż rok temu. Największa różnica to ostatnia niedziela okresu: <b class="num" data-k="nd17_26"></b> osób wobec <span class="num" data-k="nd17_25"></span>, o <span class="num" data-k="nd17_diff"></span> mniej. Pierwszy weekend po otwarciu stracił łącznie <span class="num" data-k="wk1_diff"></span> osób.</p>
+    <p><strong>Dni powszednie:</strong> obraz jest mieszany. Gorzej wypadły wtorek i czwartek pierwszego tygodnia (Wt 5: <span class="num" data-k="wt5_26"></span> wobec <span class="num" data-k="wt5_25"></span>, Cz 7: <span class="num" data-k="cz7_26"></span> wobec <span class="num" data-k="cz7_25"></span>). Lepiej wypadły poniedziałek (Pn 4), środa (Śr 13) i oba piątki (Pt 8: <span class="num" data-k="pt8_26"></span> wobec <span class="num" data-k="pt8_25"></span>, Pt 15: <span class="num" data-k="pt15_26"></span> wobec <span class="num" data-k="pt15_25"></span>).</p>
+  </div>
+</section>
+
+<section>
+  <h2>Kto przychodzi: rodzaje biletów</h2>
+  <p class="sub">Liczba osób według rodzaju biletu i udział w całości. Bilet ulgowy kupują głównie dzieci, młodzież i studenci, normalny dorośli.</p>
+  <div class="panel tw">
+    <table class="mix" id="tb-mix">
+      <thead><tr><th>Rodzaj biletu</th><th>2025</th><th>udział</th><th>2026</th><th>udział</th><th>zmiana</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="prose">
+    <p>Przy ogólnym spadku o <span class="num" data-k="wej_pct_plain"></span> najmocniej ubyło biletów normalnych (<span class="num bad" data-k="norm_pct"></span>). Rodzin było około <b class="num" data-k="rodz26_fam"></b> (rok temu około <span class="num" data-k="rodz25_fam"></span>), bo bilet rodzinny to 4 osoby. Nowy bilet „ostatnia godzina” (<span class="num" data-k="og26"></span> szt., w większości ulgowe) przyciągnął gości wieczorem w dni powszednie.</p>
+  </div>
+</section>
+
+<section>
+  <h2>O której godzinie przychodzą goście</h2>
+  <p class="sub">Liczba osób, które kupiły bilet w danej godzinie, zsumowana dla całego okresu.</p>
+  <div class="legend"><span><i style="background:var(--c25)"></i>2025</span><span><i style="background:var(--c26)"></i>2026</span></div>
+  <div class="two">
+    <div class="panel"><h3>Weekendy</h3><div class="chart" id="ch-h-wk"></div></div>
+    <div class="panel"><h3>Dni powszednie</h3><div class="chart" id="ch-h-wd"></div></div>
+  </div>
+  <div class="prose">
+    <p><strong>W weekendy</strong> goście przychodzą przez cały dzień z dwoma szczytami: 13:00–14:00 i 16:00. Właśnie w tych godzinach ubyło najwięcej osób: o 14:00 <span class="num" data-k="h14_diff"></span>, o 16:00 <span class="num" data-k="h16_diff"></span>, o 18:00 <span class="num" data-k="h18_diff"></span>, o 13:00 <span class="num" data-k="h13_diff"></span>. Jedyną godziną na plusie była 10:00.</p>
+    <p><strong>W dni powszednie</strong> sprzedaż rusza po lekcjach i pracy: najwięcej osób przychodzi o 17:00. Wyraźnie wzrosła godzina 20:00 (<span class="num" data-k="h20wd_26"></span> wobec <span class="num" data-k="h20wd_25"></span>). Część tego wzrostu to nowy bilet „ostatnia godzina”, sprzedawany między 17:00 a 20:00.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Pozostałe usługi: co rośnie, co spada</h2>
+  <p class="sub">Różnica w liczbie sprzedanych sztuk 2026 względem 2025, według grupy usług. Zielone rośnie, czerwone spada.</p>
+  <div class="panel"><div class="chart" id="ch-groups"></div></div>
+  <div class="prose">
+    <p>Szafek i kasków ubyło mocniej niż gości (odpowiednio <span class="num bad" data-k="szaf_pct"></span> i <span class="num bad" data-k="kask_pct"></span>), a pingwinów przybyło. Dopłaty wzrosły z <span class="num" data-k="dop25"></span> do <span class="num" data-k="dop26"></span> szt., ale to głównie kilka dużych transakcji grupowych (np. 50 szt. 22.11.2026 o 10:00), a nie trend.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Wszystkie pozycje z raportu</h2>
+  <div class="panel tw">
+    <table class="mix" id="tb-all">
+      <thead><tr><th>Usługa</th><th>2025</th><th>2026</th><th>różnica</th><th>zmiana</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<footer>Opracowanie na podstawie raportów sprzedaży usług z systemu kasowego lodowiska · dane do 06.12.2026 (sezon 2026) i 07.12.2025 (sezon 2025).</footer>
+</div>
+
+<script>
+const DATA = {"uslugi": [{"usluga": "Bilet dla instruktora", "kategoria": "Bilety wstępu", "grupa": "Bilety instruktorskie", "ilosc_2025": 0, "ilosc_2026": 5, "wartosc_2025": 0.0, "wartosc_2026": 250.0}, {"usluga": "Bilet dla instruktora - zniżka", "kategoria": "Bilety wstępu", "grupa": "Bilety instruktorskie", "ilosc_2025": 6, "ilosc_2026": 0, "wartosc_2025": 240.0, "wartosc_2026": 0.0}, {"usluga": "Lodowisko bilet normalny dni powszednie", "kategoria": "Bilety wstępu", "grupa": "Bilety normalne", "ilosc_2025": 380, "ilosc_2026": 266, "wartosc_2025": 8360.0, "wartosc_2026": 5852.0}, {"usluga": "Lodowisko bilet normalny w OSTATNIĄ GODZINĘ", "kategoria": "Bilety wstępu", "grupa": "Bilety „ostatnia godzina” (nowe)", "ilosc_2025": 0, "ilosc_2026": 10, "wartosc_2025": 0.0, "wartosc_2026": 110.0}, {"usluga": "Lodowisko bilet normalny w WEEKENDY, ŚWIĘTA I FERIE", "kategoria": "Bilety wstępu", "grupa": "Bilety normalne", "ilosc_2025": 980, "ilosc_2026": 790, "wartosc_2025": 22540.0, "wartosc_2026": 18170.0}, {"usluga": "Lodowisko bilet rodzinny", "kategoria": "Bilety wstępu", "grupa": "Bilety rodzinne", "ilosc_2025": 32, "ilosc_2026": 32, "wartosc_2025": 560.0, "wartosc_2026": 560.0}, {"usluga": "Lodowisko bilet rodzinny w WEEKENDY, ŚWIĘTA I FERIE", "kategoria": "Bilety wstępu", "grupa": "Bilety rodzinne", "ilosc_2025": 389, "ilosc_2026": 337, "wartosc_2025": 7002.0, "wartosc_2026": 6066.0}, {"usluga": "Lodowisko bilet rodzinny z łyżwami", "kategoria": "Bilety wstępu", "grupa": "Bilety rodzinne", "ilosc_2025": 0, "ilosc_2026": 12, "wartosc_2025": 0.0, "wartosc_2026": 300.0}, {"usluga": "Lodowisko bilet ulgowy dni powszednie", "kategoria": "Bilety wstępu", "grupa": "Bilety ulgowe", "ilosc_2025": 856, "ilosc_2026": 913, "wartosc_2025": 14552.0, "wartosc_2026": 15521.0}, {"usluga": "Lodowisko bilet ulgowy w WEEKENDY, ŚWIĘTA I FERIE", "kategoria": "Bilety wstępu", "grupa": "Bilety ulgowe", "ilosc_2025": 2046, "ilosc_2026": 1796, "wartosc_2025": 36828.0, "wartosc_2026": 32328.0}, {"usluga": "Lodowisko bilet ulgowy w OSTATNIĄ GODZINĘ", "kategoria": "Bilety wstępu", "grupa": "Bilety „ostatnia godzina” (nowe)", "ilosc_2025": 0, "ilosc_2026": 52, "wartosc_2025": 0.0, "wartosc_2026": 442.0}, {"usluga": "Karnet lodowisko normalny 600 minut w wszystkie dni", "kategoria": "Karnety 600 min", "grupa": "Karnety 600 min", "ilosc_2025": 52, "ilosc_2026": 57, "wartosc_2025": 10400.0, "wartosc_2026": 11400.0}, {"usluga": "Wypożyczenie kasku", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie kasków", "ilosc_2025": 215, "ilosc_2026": 153, "wartosc_2025": 1720.0, "wartosc_2026": 1224.0}, {"usluga": "Wypożyczenie kasku – lodowisko", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie kasków", "ilosc_2025": 12, "ilosc_2026": 17, "wartosc_2025": 48.0, "wartosc_2026": 68.0}, {"usluga": "Wypożyczenie pingwina", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie pingwinów", "ilosc_2025": 153, "ilosc_2026": 250, "wartosc_2025": 1836.0, "wartosc_2026": 3000.0}, {"usluga": "Wypożyczenie pingwina – lodowisko", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie pingwinów", "ilosc_2025": 0, "ilosc_2026": 3, "wartosc_2025": 0.0, "wartosc_2026": 18.0}, {"usluga": "Wypożyczenie szafki", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie szafek", "ilosc_2025": 563, "ilosc_2026": 436, "wartosc_2025": 4504.0, "wartosc_2026": 3488.0}, {"usluga": "Wypożyczenie szafki – lodowisko", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie szafek", "ilosc_2025": 4, "ilosc_2026": 1, "wartosc_2025": 16.0, "wartosc_2026": 4.0}, {"usluga": "Wypożyczenie łyżew", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie łyżew", "ilosc_2025": 2831, "ilosc_2026": 2618, "wartosc_2025": 48127.0, "wartosc_2026": 44506.0}, {"usluga": "Wypożyczenie łyżew – lodowisko", "kategoria": "Wypożyczenia", "grupa": "Wypożyczenie łyżew", "ilosc_2025": 44, "ilosc_2026": 79, "wartosc_2025": 352.0, "wartosc_2026": 632.0}, {"usluga": "ostrzenie łyżew", "kategoria": "Ostrzenie łyżew", "grupa": "Ostrzenie łyżew", "ilosc_2025": 66, "ilosc_2026": 68, "wartosc_2025": 2640.0, "wartosc_2026": 2720.0}, {"usluga": "ostrzenie łyżew zniszczonych", "kategoria": "Ostrzenie łyżew", "grupa": "Ostrzenie łyżew", "ilosc_2025": 3, "ilosc_2026": 2, "wartosc_2025": 150.0, "wartosc_2026": 100.0}, {"usluga": "Lodowisko bilet normalny dni powszednie (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 4, "ilosc_2026": 1, "wartosc_2025": 28.24, "wartosc_2026": 12.47}, {"usluga": "Lodowisko bilet normalny w WEEKENDY, ŚWIĘTA I FERIE (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 18, "ilosc_2026": 9, "wartosc_2025": 166.37, "wartosc_2026": 100.05}, {"usluga": "Lodowisko bilet ulgowy dni powszednie (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 4, "ilosc_2026": 4, "wartosc_2025": 34.29, "wartosc_2026": 32.3}, {"usluga": "Lodowisko bilet ulgowy w WEEKENDY, ŚWIĘTA I FERIE (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 27, "ilosc_2026": 6, "wartosc_2025": 173.7, "wartosc_2026": 48.3}, {"usluga": "Wypożyczenie kasku (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 2, "ilosc_2026": 0, "wartosc_2025": 16.0, "wartosc_2026": 0.0}, {"usluga": "Wypożyczenie kasku – lodowisko (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 4, "ilosc_2026": 3, "wartosc_2025": 16.0, "wartosc_2026": 12.0}, {"usluga": "Wypożyczenie łyżew (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 5, "ilosc_2026": 42, "wartosc_2025": 85.0, "wartosc_2026": 714.0}, {"usluga": "Wypożyczenie łyżew – lodowisko (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 19, "ilosc_2026": 72, "wartosc_2025": 152.0, "wartosc_2026": 576.0}, {"usluga": "ostrzenie łyżew (dopłata)", "kategoria": "Dopłaty", "grupa": "Dopłaty", "ilosc_2025": 4, "ilosc_2026": 10, "wartosc_2025": 160.0, "wartosc_2026": 400.0}], "dni": [{"dzien": 1, "etykieta": "Pt 1", "typ_dnia": "dzień powszedni", "data_2025": "21.11.2025", "data_2026": "20.11.2026", "pozycje_2025": 236, "pozycje_2026": 237, "wejscia_2025": 119, "wejscia_2026": 126, "lyzwy_2025": 68, "lyzwy_2026": 76}, {"dzien": 2, "etykieta": "So 2", "typ_dnia": "weekend", "data_2025": "22.11.2025", "data_2026": "21.11.2026", "pozycje_2025": 943, "pozycje_2026": 903, "wejscia_2025": 522, "wejscia_2026": 453, "lyzwy_2025": 288, "lyzwy_2026": 314}, {"dzien": 3, "etykieta": "Nd 3", "typ_dnia": "weekend", "data_2025": "23.11.2025", "data_2026": "22.11.2026", "pozycje_2025": 1231, "pozycje_2026": 1068, "wejscia_2025": 651, "wejscia_2026": 552, "lyzwy_2025": 410, "lyzwy_2026": 327}, {"dzien": 4, "etykieta": "Pn 4", "typ_dnia": "dzień powszedni", "data_2025": "24.11.2025", "data_2026": "23.11.2026", "pozycje_2025": 98, "pozycje_2026": 157, "wejscia_2025": 55, "wejscia_2026": 76, "lyzwy_2025": 31, "lyzwy_2026": 52}, {"dzien": 5, "etykieta": "Wt 5", "typ_dnia": "dzień powszedni", "data_2025": "25.11.2025", "data_2026": "24.11.2026", "pozycje_2025": 259, "pozycje_2026": 142, "wejscia_2025": 125, "wejscia_2026": 80, "lyzwy_2025": 85, "lyzwy_2026": 28}, {"dzien": 6, "etykieta": "Śr 6", "typ_dnia": "dzień powszedni", "data_2025": "26.11.2025", "data_2026": "25.11.2026", "pozycje_2025": 181, "pozycje_2026": 171, "wejscia_2025": 98, "wejscia_2026": 94, "lyzwy_2025": 60, "lyzwy_2026": 50}, {"dzien": 7, "etykieta": "Cz 7", "typ_dnia": "dzień powszedni", "data_2025": "27.11.2025", "data_2026": "26.11.2026", "pozycje_2025": 309, "pozycje_2026": 181, "wejscia_2025": 162, "wejscia_2026": 96, "lyzwy_2025": 107, "lyzwy_2026": 62}, {"dzien": 8, "etykieta": "Pt 8", "typ_dnia": "dzień powszedni", "data_2025": "28.11.2025", "data_2026": "27.11.2026", "pozycje_2025": 349, "pozycje_2026": 411, "wejscia_2025": 181, "wejscia_2026": 221, "lyzwy_2025": 120, "lyzwy_2026": 146}, {"dzien": 9, "etykieta": "So 9", "typ_dnia": "weekend", "data_2025": "29.11.2025", "data_2026": "28.11.2026", "pozycje_2025": 1100, "pozycje_2026": 1050, "wejscia_2025": 609, "wejscia_2026": 533, "lyzwy_2025": 350, "lyzwy_2026": 370}, {"dzien": 10, "etykieta": "Nd 10", "typ_dnia": "weekend", "data_2025": "30.11.2025", "data_2026": "29.11.2026", "pozycje_2025": 1164, "pozycje_2026": 1036, "wejscia_2025": 641, "wejscia_2026": 556, "lyzwy_2025": 385, "lyzwy_2026": 327}, {"dzien": 11, "etykieta": "Pn 11", "typ_dnia": "dzień powszedni", "data_2025": "01.12.2025", "data_2026": "30.11.2026", "pozycje_2025": 137, "pozycje_2026": 123, "wejscia_2025": 67, "wejscia_2026": 68, "lyzwy_2025": 51, "lyzwy_2026": 41}, {"dzien": 12, "etykieta": "Wt 12", "typ_dnia": "dzień powszedni", "data_2025": "02.12.2025", "data_2026": "01.12.2026", "pozycje_2025": 166, "pozycje_2026": 178, "wejscia_2025": 78, "wejscia_2026": 77, "lyzwy_2025": 49, "lyzwy_2026": 56}, {"dzien": 13, "etykieta": "Śr 13", "typ_dnia": "dzień powszedni", "data_2025": "03.12.2025", "data_2026": "02.12.2026", "pozycje_2025": 148, "pozycje_2026": 186, "wejscia_2025": 80, "wejscia_2026": 110, "lyzwy_2025": 52, "lyzwy_2026": 59}, {"dzien": 14, "etykieta": "Cz 14", "typ_dnia": "dzień powszedni", "data_2025": "04.12.2025", "data_2026": "03.12.2026", "pozycje_2025": 260, "pozycje_2026": 177, "wejscia_2025": 140, "wejscia_2026": 100, "lyzwy_2025": 87, "lyzwy_2026": 62}, {"dzien": 15, "etykieta": "Pt 15", "typ_dnia": "dzień powszedni", "data_2025": "05.12.2025", "data_2026": "04.12.2026", "pozycje_2025": 281, "pozycje_2026": 472, "wejscia_2025": 164, "wejscia_2026": 239, "lyzwy_2025": 89, "lyzwy_2026": 186}, {"dzien": 16, "etykieta": "So 16", "typ_dnia": "weekend", "data_2025": "06.12.2025", "data_2026": "05.12.2026", "pozycje_2025": 857, "pozycje_2026": 828, "wejscia_2025": 440, "wejscia_2026": 422, "lyzwy_2025": 311, "lyzwy_2026": 292}, {"dzien": 17, "etykieta": "Nd 17", "typ_dnia": "weekend", "data_2025": "07.12.2025", "data_2026": "06.12.2026", "pozycje_2025": 1000, "pozycje_2026": 724, "wejscia_2025": 557, "wejscia_2026": 410, "lyzwy_2025": 332, "lyzwy_2026": 249}], "godziny": [{"godzina": 9, "powszedni_2025": 0, "powszedni_2026": 0, "weekend_2025": 25, "weekend_2026": 14}, {"godzina": 10, "powszedni_2025": 0, "powszedni_2026": 0, "weekend_2025": 141, "weekend_2026": 168}, {"godzina": 11, "powszedni_2025": 0, "powszedni_2026": 0, "weekend_2025": 223, "weekend_2026": 216}, {"godzina": 12, "powszedni_2025": 0, "powszedni_2026": 0, "weekend_2025": 166, "weekend_2026": 144}, {"godzina": 13, "powszedni_2025": 0, "powszedni_2026": 0, "weekend_2025": 398, "weekend_2026": 332}, {"godzina": 14, "powszedni_2025": 0, "powszedni_2026": 0, "weekend_2025": 421, "weekend_2026": 320}, {"godzina": 15, "powszedni_2025": 14, "powszedni_2026": 4, "weekend_2025": 270, "weekend_2026": 238}, {"godzina": 16, "powszedni_2025": 255, "powszedni_2026": 281, "weekend_2025": 564, "weekend_2026": 472}, {"godzina": 17, "powszedni_2025": 475, "powszedni_2026": 455, "weekend_2025": 482, "weekend_2026": 441}, {"godzina": 18, "powszedni_2025": 202, "powszedni_2026": 171, "weekend_2025": 302, "weekend_2026": 209}, {"godzina": 19, "powszedni_2025": 252, "powszedni_2026": 263, "weekend_2025": 251, "weekend_2026": 226}, {"godzina": 20, "powszedni_2025": 63, "powszedni_2026": 103, "weekend_2025": 154, "weekend_2026": 140}, {"godzina": 21, "powszedni_2025": 8, "powszedni_2026": 10, "weekend_2025": 23, "weekend_2026": 6}]};
+(function () {
+  const U = DATA.uslugi, D = DATA.dni, G = DATA.godziny;
+  const nf = new Intl.NumberFormat('pl-PL', { useGrouping: true });
+  const int = (v) => nf.format(Math.round(v)).replace(/\s/g, ' ');
+  const minus = '−';
+  const pct = (a, b) => a ? (b - a) / a * 100 : null;
+  const sp = (v, d = 1) => v == null ? 'nowość' : (v > 0 ? '+' : v < 0 ? minus : '') + Math.abs(v).toFixed(d).replace('.', ',') + '%';
+  const plain = (v, d = 1) => Math.abs(v).toFixed(d).replace('.', ',') + '%';
+  const sd = (v) => (v > 0 ? '+' : v < 0 ? minus : '') + int(Math.abs(v));
+  const zl = (v) => int(v) + ' zł';
+  const sum = (rows, f, col) => rows.filter(f).reduce((s, r) => s + r[col], 0);
+  const all = () => true;
+  const bilet = (r) => r.kategoria === 'Bilety wstępu';
+  const grp = (g) => (r) => r.grupa === g;
+  const wk = (r) => r.typ_dnia === 'weekend';
+  const wd = (r) => r.typ_dnia !== 'weekend';
+  const day = (n, y) => D.find((r) => r.dzien === n)['wejscia_' + y];
+  const nWk = D.filter(wk).length, nWd = D.length - nWk;
+
+  const K = {};
+  const w25 = sum(U, bilet, 'ilosc_2025'), w26 = sum(U, bilet, 'ilosc_2026');
+  K.wej25 = int(w25); K.wej26 = int(w26); K.wej_pct = sp(pct(w25, w26)); K.wej_pct_plain = plain(pct(w25, w26));
+  K.wej_diff_abs = int(Math.abs(w26 - w25));
+  K.avg25 = int(w25 / D.length); K.avg26 = int(w26 / D.length);
+  const k25 = sum(D, wk, 'wejscia_2025'), k26 = sum(D, wk, 'wejscia_2026');
+  const d25 = sum(D, wd, 'wejscia_2025'), d26 = sum(D, wd, 'wejscia_2026');
+  K.wk25 = int(k25); K.wk26 = int(k26); K.wk_pct = sp(pct(k25, k26));
+  K.wkavg25 = int(k25 / nWk); K.wkavg26 = int(k26 / nWk); K.wkavg_diff = int(Math.abs(k25 / nWk - k26 / nWk));
+  K.wk_share26 = Math.round(k26 / w26 * 100) + '%';
+  K.wd25 = int(d25); K.wd26 = int(d26); K.wd_pct = sp(pct(d25, d26));
+  const og = sum(U, grp('Bilety „ostatnia godzina” (nowe)'), 'ilosc_2026');
+  K.og26 = int(og); K.wd_bez_og_pct = sp(pct(d25, d26 - og));
+  const l25 = sum(D, all, 'lyzwy_2025'), l26 = sum(D, all, 'lyzwy_2026');
+  K.lyz25 = int(l25); K.lyz26 = int(l26); K.lyz_pct = sp(pct(l25, l26));
+  K.att25 = int(l25 / w25 * 100); K.att26 = int(l26 / w26 * 100);
+  const ka = (y) => sum(U, (r) => r.kategoria === 'Karnety 600 min', 'ilosc_' + y);
+  K.kar25 = int(ka(2025)); K.kar26 = int(ka(2026)); K.kar_pct = sp(pct(ka(2025), ka(2026)));
+  const v25 = sum(U, all, 'wartosc_2025'), v26 = sum(U, all, 'wartosc_2026');
+  K.war25 = zl(v25); K.war26 = zl(v26); K.war_pct = sp(pct(v25, v26)); K.war_diff_abs = zl(Math.abs(v26 - v25));
+  const g = (name, y) => sum(U, grp(name), 'ilosc_' + y);
+  const n25 = g('Bilety normalne', 2025), n26 = g('Bilety normalne', 2026);
+  const u25 = g('Bilety ulgowe', 2025), u26 = g('Bilety ulgowe', 2026);
+  const ou25 = sum(U, (r) => /ulgowy w OSTATNI/.test(r.usluga), 'ilosc_2025'), ou26 = sum(U, (r) => /ulgowy w OSTATNI/.test(r.usluga), 'ilosc_2026');
+  K.norm_diff_abs = int(n25 - n26); K.norm_pct = sp(pct(n25, n26));
+  K.ulg_diff_abs = int(u25 - u26); K.ulg_pct = sp(pct(u25, u26));
+  K.ulg_share25 = Math.round((u25 + ou25) / w25 * 100) + '%'; K.ulg_share26 = Math.round((u26 + ou26) / w26 * 100) + '%';
+  K.rodz25_fam = int(g('Bilety rodzinne', 2025) / 4); K.rodz26_fam = int(g('Bilety rodzinne', 2026) / 4);
+  const p25 = g('Wypożyczenie pingwinów', 2025), p26 = g('Wypożyczenie pingwinów', 2026);
+  K.ping25 = int(p25); K.ping26 = int(p26); K.ping_pct = sp(pct(p25, p26));
+  K.szaf_pct = sp(pct(g('Wypożyczenie szafek', 2025), g('Wypożyczenie szafek', 2026)));
+  K.kask_pct = sp(pct(g('Wypożyczenie kasków', 2025), g('Wypożyczenie kasków', 2026)));
+  K.dop25 = int(g('Dopłaty', 2025)); K.dop26 = int(g('Dopłaty', 2026));
+  [[8, 'pt8'], [15, 'pt15'], [17, 'nd17'], [5, 'wt5'], [7, 'cz7']].forEach(([n, k]) => { K[k + '_25'] = int(day(n, 2025)); K[k + '_26'] = int(day(n, 2026)); });
+  K.nd17_diff = int(day(17, 2025) - day(17, 2026));
+  K.wk1_diff = int(day(2, 2025) + day(3, 2025) - day(2, 2026) - day(3, 2026));
+  const h = (hr) => G.find((r) => r.godzina === hr);
+  [13, 14, 16, 18].forEach((hr) => { K['h' + hr + '_diff'] = sd(h(hr).weekend_2026 - h(hr).weekend_2025); });
+  K.h20wd_25 = int(h(20).powszedni_2025); K.h20wd_26 = int(h(20).powszedni_2026);
+  document.querySelectorAll('[data-k]').forEach((el) => { const v = K[el.dataset.k]; el.textContent = v == null ? '—' : v; });
+
+  // ticket mix table
+  const mixRows = [['Normalny (dorośli)', 'Bilety normalne'], ['Ulgowy (dzieci, młodzież, studenci)', 'Bilety ulgowe'], ['Rodzinny (4 osoby, liczone na osobę)', 'Bilety rodzinne'], ['„Ostatnia godzina” (nowy w 2026)', 'Bilety „ostatnia godzina” (nowe)'], ['Instruktor', 'Bilety instruktorskie']];
+  const tb = document.querySelector('#tb-mix tbody');
+  const addRow = (tbody, cells, cls) => { const tr = document.createElement('tr'); if (cls) tr.className = cls; cells.forEach((c, i) => { const td = document.createElement('td'); if (typeof c === 'object') { td.textContent = c.t; if (c.c) td.className = c.c; if (c.span) td.colSpan = c.span; } else td.textContent = c; tr.appendChild(td); }); tbody.appendChild(tr); };
+  const cc = (v) => v == null ? '' : v > 0 ? 'good' : v < 0 ? 'bad' : '';
+  mixRows.forEach(([lab, gr]) => {
+    const a = g(gr, 2025), b = g(gr, 2026), p = pct(a, b);
+    const sh = (v, tot) => v ? (v / tot * 100).toFixed(1).replace('.', ',') + '%' : '—';
+    addRow(tb, [lab, int(a), sh(a, w25), int(b), sh(b, w26), { t: p == null ? 'nowość' : sd(b - a) + ' (' + sp(p) + ')', c: cc(p == null ? 1 : p) }]);
+  });
+  addRow(tb, [{ t: 'Razem osoby' }, int(w25), '100%', int(w26), '100%', { t: sd(w26 - w25) + ' (' + sp(pct(w25, w26)) + ')', c: cc(pct(w25, w26)) }]);
+  tb.lastChild.style.fontWeight = '650';
+  document.querySelectorAll('#tb-mix td').forEach((td) => { td.textContent = td.textContent.replace(/(\d)\.(\d)%/, '$1,$2%'); });
+
+  // all services table
+  const ta = document.querySelector('#tb-all tbody');
+  const pretty = (s) => s.replace(/^ostrzenie/, 'Ostrzenie');
+  let last = null;
+  U.forEach((r) => {
+    if (r.kategoria !== last) { last = r.kategoria; addRow(ta, [{ t: r.kategoria, span: 5 }], 'cat'); }
+    const a = r.ilosc_2025, b = r.ilosc_2026, p = pct(a, b);
+    addRow(ta, [pretty(r.usluga), int(a), int(b), sd(b - a), { t: sp(p), c: r.kategoria === 'Dopłaty' ? '' : cc(p == null ? 1 : p) }]);
+  });
+
+  // charts
+  const NS = 'http://www.w3.org/2000/svg';
+  const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+  function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p; }
+  function ticks(max, n) { const step = niceMax(max / n); const out = []; for (let t = 0; t <= max + 1e-9; t += step) out.push(t); return out; }
+  function tipFor(box) { let t = box.querySelector('.tip'); if (!t) { t = document.createElement('div'); t.className = 'tip'; box.appendChild(t); } return {
+    show(lines, ev) { t.replaceChildren(...lines.map((l, i) => { const d = document.createElement('div'); d.textContent = l; if (i === 0) d.className = 'h'; return d; })); t.style.display = 'block'; const r = box.getBoundingClientRect(); const px = ev.clientX - r.left, py = ev.clientY - r.top; let x = px + 14; if (x + t.offsetWidth > box.clientWidth) x = Math.max(0, px - t.offsetWidth - 14); t.style.left = x + 'px'; t.style.top = Math.max(0, py - 12) + 'px'; },
+    hide() { t.style.display = 'none'; } }; }
+
+  let metric = 'wejscia';
+  function drawDaily() {
+    const box = document.getElementById('ch-daily'); box.querySelectorAll('svg').forEach((s) => s.remove());
+    const W = Math.max(300, box.clientWidth), H = 300, m = { t: 10, r: 4, b: 30 };
+    const rows = D.map((r) => ({ n: r.dzien, lab: r.etykieta.split(' ')[0], full: r.etykieta, wk: r.typ_dnia === 'weekend', d25: r.data_2025, d26: r.data_2026, a: r[metric + '_2025'], b: r[metric + '_2026'] }));
+    const max = niceMax(Math.max(...rows.map((r) => Math.max(r.a, r.b)))); const tk = ticks(max, 5);
+    m.l = 12 + 7.5 * int(max).length;
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, step = iw / rows.length, bw = step * 0.8, gap = step * 0.1;
+    const y = (v) => m.t + ih - v / max * ih;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Wykres słupkowy: dzień po dniu, 2025 i 2026' }, box);
+    rows.forEach((r, i) => { if (r.wk) svgEl('rect', { x: m.l + i * step, y: m.t, width: step, height: ih, fill: css('--wk') }, svg); });
+    tk.forEach((t) => { svgEl('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: css('--line') }, svg); const tx = svgEl('text', { x: m.l - 6, y: y(t), dy: '0.32em', 'text-anchor': 'end' }, svg); tx.textContent = int(t); });
+    rows.forEach((r, i) => {
+      const x = m.l + i * step + gap, half = bw / 2 - 1;
+      svgEl('rect', { x, y: y(r.a), width: half, height: y(0) - y(r.a), fill: css('--c25'), rx: 2 }, svg);
+      svgEl('rect', { x: x + half + 2, y: y(r.b), width: half, height: y(0) - y(r.b), fill: css('--c26'), rx: 2 }, svg);
+      const t = svgEl('text', { x: m.l + i * step + step / 2, y: H - m.b + 18, 'text-anchor': 'middle', class: r.wk ? 'lbl' : '' }, svg); t.textContent = r.lab;
+    });
+    const tp = tipFor(box);
+    rows.forEach((r, i) => {
+      const hit = svgEl('rect', { x: m.l + i * step, y: m.t, width: step, height: ih, fill: 'transparent' }, svg);
+      const show = (ev) => tp.show([`${r.full} · ${r.d25} / ${r.d26}`, `2025: ${int(r.a)}`, `2026: ${int(r.b)}`, `zmiana: ${sd(r.b - r.a)} (${sp(pct(r.a, r.b))})`], ev);
+      hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', () => tp.hide());
+    });
+  }
+  document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
+    metric = b.dataset.m; document.querySelectorAll('.tabs button').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); drawDaily();
+  }));
+
+  function drawHours(id, kind) {
+    const box = document.getElementById(id); box.querySelectorAll('svg').forEach((s) => s.remove());
+    const rows = G.map((r) => ({ h: r.godzina, a: r[kind + '_2025'], b: r[kind + '_2026'] })).filter((r) => r.a || r.b);
+    const W = Math.max(260, box.clientWidth), H = 230;
+    const max = niceMax(Math.max(...rows.map((r) => Math.max(r.a, r.b)))); const tk = ticks(max, 4);
+    const m = { t: 10, r: 18, b: 26, l: 12 + 7.5 * int(max).length };
+    const h0 = rows[0].h, h1 = rows[rows.length - 1].h;
+    const x = (hh) => m.l + 8 + (hh - h0) / (h1 - h0) * (W - m.l - m.r - 8);
+    const y = (v) => m.t + (H - m.t - m.b) - v / max * (H - m.t - m.b);
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Wykres liniowy: osoby według godziny zakupu biletu' }, box);
+    tk.forEach((t) => { svgEl('line', { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: css('--line') }, svg); const tx = svgEl('text', { x: m.l - 6, y: y(t), dy: '0.32em', 'text-anchor': 'end' }, svg); tx.textContent = int(t); });
+    const every = (W - 60) / rows.length > 46 ? 1 : (W - 60) / rows.length > 23 ? 2 : 3;
+    rows.forEach((r, i) => { if (i % every === 0) { const t = svgEl('text', { x: x(r.h), y: H - 6, 'text-anchor': 'middle' }, svg); t.textContent = r.h + ':00'; } });
+    [['a', '--c25'], ['b', '--c26']].forEach(([f, c]) => {
+      svgEl('polyline', { points: rows.map((r) => `${x(r.h)},${y(r[f])}`).join(' '), fill: 'none', stroke: css(c), 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, svg);
+      rows.forEach((r) => svgEl('circle', { cx: x(r.h), cy: y(r[f]), r: 3, fill: css(c) }, svg));
+    });
+    const tp = tipFor(box), half = rows.length > 1 ? (x(rows[1].h) - x(rows[0].h)) / 2 : 20;
+    rows.forEach((r) => { const hit = svgEl('rect', { x: x(r.h) - half, y: 0, width: half * 2, height: H - m.b, fill: 'transparent' }, svg);
+      const show = (ev) => tp.show([`${r.h}:00–${r.h}:59`, `2025: ${int(r.a)}`, `2026: ${int(r.b)}`, `różnica: ${sd(r.b - r.a)}`], ev);
+      hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', () => tp.hide()); });
+  }
+
+  function drawGroups() {
+    const box = document.getElementById('ch-groups'); box.querySelectorAll('svg').forEach((s) => s.remove());
+    const by = {}; U.forEach((r) => { (by[r.grupa] = by[r.grupa] || { a: 0, b: 0 }); by[r.grupa].a += r.ilosc_2025; by[r.grupa].b += r.ilosc_2026; });
+    const rows = Object.entries(by).map(([k, v]) => ({ k, a: v.a, b: v.b, d: v.b - v.a, p: pct(v.a, v.b) })).sort((x, y) => x.d - y.d);
+    const W = Math.max(300, box.clientWidth), rh = 30, H = rows.length * rh + 10;
+    const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: 'img', 'aria-label': 'Wykres: zmiana liczby sprzedanych sztuk według grupy usług' }, box);
+    const probe = svgEl('text', {}, svg); let lw = 0; rows.forEach((r) => { probe.textContent = r.k; lw = Math.max(lw, probe.getComputedTextLength()); }); probe.remove();
+    const narrow = W < 560; const labW = Math.min(lw + 12, W * (narrow ? 0.42 : 0.34)); const valW = narrow ? 70 : 110;
+    const ext = Math.max(...rows.map((r) => Math.abs(r.d)));
+    const x0 = labW + valW + (W - labW - 2 * valW) / 2, sc = (W - labW - 2 * valW) / 2 / ext;
+    svgEl('line', { x1: x0, x2: x0, y1: 0, y2: H, stroke: css('--muted'), 'stroke-opacity': .5 }, svg);
+    const tp = tipFor(box);
+    rows.forEach((r, i) => {
+      const yy = i * rh + 4, bh = rh - 10;
+      const t = svgEl('text', { x: labW - 8, y: yy + bh / 2, dy: '0.32em', 'text-anchor': 'end', class: 'lbl' }, svg); t.textContent = r.k;
+      const col = r.k === 'Dopłaty' ? css('--c25') : r.d >= 0 ? css('--good') : css('--bad');
+      svgEl('rect', { x: r.d >= 0 ? x0 : x0 + r.d * sc, y: yy, width: Math.max(1.5, Math.abs(r.d) * sc), height: bh, fill: col, rx: 3 }, svg);
+      const v = svgEl('text', { x: r.d >= 0 ? x0 + r.d * sc + 6 : x0 + r.d * sc - 6, y: yy + bh / 2, dy: '0.32em', 'text-anchor': r.d >= 0 ? 'start' : 'end' }, svg);
+      v.textContent = sd(r.d) + (narrow ? '' : ' (' + sp(r.p, 0) + ')');
+      const hit = svgEl('rect', { x: 0, y: i * rh, width: W, height: rh, fill: 'transparent' }, svg);
+      const show = (ev) => tp.show([r.k, `2025: ${int(r.a)} szt.`, `2026: ${int(r.b)} szt.`, `różnica: ${sd(r.d)} (${sp(r.p)})`], ev);
+      hit.addEventListener('pointermove', show); hit.addEventListener('pointerdown', show); hit.addEventListener('pointerleave', () => tp.hide());
+    });
+  }
+
+  function drawAll() { drawDaily(); drawHours('ch-h-wk', 'weekend'); drawHours('ch-h-wd', 'powszedni'); drawGroups(); }
+  drawAll();
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(drawAll, 150); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawAll);
+})();
+</script>
+</body>
+</html>
